@@ -1,0 +1,40 @@
+{
+  "name": "AI Clone (NVIDIA CUDA + Podman + uv)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "../.."
+  },
+  "runArgs": [
+    "--device=nvidia.com/gpu=all",
+    "--security-opt=label=disable",
+    "--ipc=host"
+  ],
+  "forwardPorts": [
+    7860
+  ],
+  "portsAttributes": {
+    "7860": {
+      "label": "Digital Twin Studio (Gradio)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "uv pip install --no-deps -e .",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff"
+      ]
+    },
+    "zed": {
+      "extensions": [
+        "python",
+        "toml"
+      ]
+    }
+  },
+  "remoteUser": "root"
+}

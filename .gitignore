@@ -1,0 +1,27 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local user assets, generated presentations, downloaded models & upstream clones
+data/
+outputs/
+models/
+third_party/
+BACKLOG.md
+
+# Secrets & environment files
+.env
+.env.*
+
+# Editor & OS metadata
+.DS_Store
+.vscode/
+*.swp

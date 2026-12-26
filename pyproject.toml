@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-twin-avatar"
+version = "0.1.0"
+description = "100% local voice cloning and talking-body video presentation pipeline powered by VoxCPM2 and EchoMimicV3."
+readme = "README.md"
+license = { text = "CC-BY-4.0" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "voxcpm",
+    "gradio>=5.0.0",
+    "huggingface-hub",
+    "soundfile",
+    "numpy",
+    "Pillow",
+    "opencv-python-headless",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+digital-twin-ui = "digital_twin.ui:main"
+digital-twin-cli = "digital_twin.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
